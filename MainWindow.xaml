@@ -1,0 +1,112 @@
+<Window x:Class="TDBCheat.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="TDB CHEAT — Tropa do Balla"
+        Width="1060" Height="680" MinWidth="920" MinHeight="600"
+        WindowStyle="None" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="38" ResizeBorderThickness="6" GlassFrameThickness="0"
+                            CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border x:Name="RootBorder" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="38"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ===== Barra de título ===== -->
+            <Grid Background="{StaticResource TitleBrush}">
+                <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <Border Width="8" Height="8" CornerRadius="4" Background="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
+                    <TextBlock Text="TDB CHEAT" FontWeight="Bold" FontSize="12"/>
+                    <TextBlock Text="  •  TROPA DO BALLA" FontSize="11" Foreground="{StaticResource DimBrush}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize_Click"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Minimizar"/>
+                    <Button x:Name="MaxBtn" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="Maximize_Click"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Maximizar"/>
+                    <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="Close_Click"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Fechar"/>
+                </StackPanel>
+                <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{DynamicResource AccentBrush}" Opacity="0.55"/>
+            </Grid>
+
+            <!-- ===== Corpo ===== -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Menu lateral -->
+                <Border x:Name="Sidebar" Width="210" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0" ClipToBounds="True">
+                    <Grid Width="210" HorizontalAlignment="Left">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,10">
+                                <Button Style="{StaticResource CaptionButton}" Width="48" Height="40" Margin="8,0,0,2"
+                                        HorizontalAlignment="Left" Content="&#xE700;" FontSize="14"
+                                        Click="ToggleSidebar_Click" ToolTip="Recolher / expandir menu (Ctrl+B)"/>
+                                <TextBlock Text="v1.0.0" Style="{StaticResource Dim}" FontSize="10" Margin="20,0,0,0"/>
+                            </StackPanel>
+
+                            <Grid DockPanel.Dock="Top" Height="78">
+                                <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                                    <Border Width="36" Height="36" CornerRadius="9" Background="{DynamicResource AccentBrush}">
+                                        <TextBlock Text="TDB" FontWeight="Black" FontSize="13" Foreground="White"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="TDB CHEAT" FontWeight="Black" FontSize="15"/>
+                                        <TextBlock Text="TROPA DO BALLA" FontSize="9.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AccentBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Margin="0,6,0,0">
+                                <RadioButton x:Name="NavHome" GroupName="nav" Style="{StaticResource NavButton}"
+                                             Tag="&#xE80F;" Content="Início" Click="Nav_Click" IsChecked="True" ToolTip="Início (F1)"/>
+                                <RadioButton x:Name="NavAim" GroupName="nav" Style="{StaticResource NavButton}"
+                                             Tag="&#x25CE;" Content="Aim Lab" Click="Nav_Click" ToolTip="Aim Lab (F2)"/>
+                                <RadioButton x:Name="NavVisual" GroupName="nav" Style="{StaticResource NavButton}"
+                                             Tag="&#xE7B3;" Content="Visual Lab" Click="Nav_Click" ToolTip="Visual Lab (F3)"/>
+                                <RadioButton x:Name="NavSettings" GroupName="nav" Style="{StaticResource NavButton}"
+                                             Tag="&#xE713;" Content="Configurações" Click="Nav_Click" ToolTip="Configurações (F4)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Conteúdo -->
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Margin="26,18,26,6">
+                        <TextBlock x:Name="PageTitle" FontSize="22" FontWeight="Bold" Text="Início"/>
+                        <TextBlock x:Name="PageSub" Style="{StaticResource Dim}" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <ContentControl x:Name="Host" Grid.Row="1" Margin="26,8,26,22" IsTabStop="False" Focusable="False"/>
+
+                    <Border x:Name="Toast" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                            Margin="0,0,30,26" Padding="16,10" CornerRadius="8" Opacity="0" IsHitTestVisible="False"
+                            Background="{StaticResource Panel2Brush}" BorderThickness="1"
+                            BorderBrush="{DynamicResource AccentBrush}">
+                        <TextBlock x:Name="ToastText" FontWeight="SemiBold" FontSize="12"/>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
